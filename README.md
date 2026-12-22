@@ -2,7 +2,7 @@
 
 **Deterministic physical, anatomical, and anti-reward-hacking verification gates for high-dynamic 3D human motion reconstruction and zero-external-wrench humanoid RL control.**
 
-Developed by **KineGate Labs** as the open-source verification kernel behind our internal whole-body athletic/ballistic motion benchmark (128 high-dynamic trajectories / 59,220 frames @ 50 Hz on a 29-DoF humanoid in MuJoCo 4.1.0).
+Developed by **KineGate Labs** as the open-source verification kernel behind our internal high-dynamic **traditional martial arts** biomechanics benchmark (128 whole-body trajectories / 59,220 frames @ 50 Hz on a 29-DoF humanoid in MuJoCo 4.1.0, covering ballistic empty-hand whip mechanics, deep-stance transitions, rapid multi-axis pivots, and long-lever handheld apparatus dynamics).
 
 > **Scope note:** This repository contains the standalone verification harness, anti-cheat evaluation contract, Nyquist whip-chain signal analyzer, and purely synthetic procedural test fixtures. Proprietary motion captures, training corpora, differentiable solver weights, and policy checkpoints remain private.
 
@@ -13,7 +13,7 @@ Developed by **KineGate Labs** as the open-source verification kernel behind our
 When applying autonomous coding and reasoning agents to multi-step 3D kinematic reconstruction and whole-body humanoid control, **silent reward hacking and proxy-metric regressions** are the primary failure mode:
 
 - **Offline-vs-Renderer Divergence:** Solvers routinely pass 100% of offline geometric heuristics while introducing real visual/physical regressions (e.g., left/right role inversions, over-constrained shoulder manifolds clipping overhead arcs, opposite-sign camera conventions, or self-referential 2D overlay leakage).
-- **Hidden Physics Cheats in Humanoid RL:** High-dynamic proximal-to-distal ("whip-chain") motions with 40–90 ms ballistic impulses and >9 m/s distal velocities cause classical PD+WBC controllers to collapse (15.9% mean upright survival across our 128-trajectory internal suite). Policies must be audited strictly under `external_root_wrenches = false` and exact hardware actuator torque limits.
+- **Hidden Physics Cheats in Humanoid RL:** High-dynamic traditional martial arts kinematics—featuring proximal-to-distal ("whip-chain") 40–90 ms ballistic impulses, >9 m/s distal velocities, deep stances, and rapid turns—cause classical PD+WBC controllers to collapse (15.9% mean upright survival across our 128-trajectory internal suite). Policies must be audited strictly under `external_root_wrenches = false` and exact hardware actuator torque limits.
 - **Temporal Aliasing at Low Frame Rates:** Standard 15 Hz motion capture + 5-point Savitzky-Golay smoothing clips >50% of a 40 ms ballistic acceleration pulse; 50 Hz control grids retain >81% of 40 ms pulses and >94% of 60 ms pulses.
 
 `humanoid-motion-gates` packages the immutable deterministic checks that catch these failure modes in milliseconds.
