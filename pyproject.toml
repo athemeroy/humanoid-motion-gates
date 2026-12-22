@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humanoid-motion-gates"
+version = "0.2.0"
+description = "Deterministic Tier-0 physical/anatomical veto gates, anti-cheat frozen-camera IoU, Nyquist whip-chain metrics, and zero-external-wrench MuJoCo rollout auditing for whole-body humanoid motion benchmarks."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "KineGate Labs", email = "research@kinegate.dev"},
+]
+keywords = [
+    "robotics",
+    "humanoid",
+    "mujoco",
+    "biomechanics",
+    "smplx",
+    "motion-verification",
+    "kinematics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Robotics",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+kinegate-bench = "kinegate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kinegate*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
